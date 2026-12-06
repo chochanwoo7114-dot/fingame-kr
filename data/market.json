@@ -1,8 +1,8 @@
 {
- "date": "2026-12-06",
- "session": "한국 12월 4일(금) · 뉴욕 12월 4일(금, 현지시간) 마감 기준 — 주말이라 직전 거래일 기준",
- "title": "AI 수익성 우려에 뉴욕·서울 동반 급락…이번 주 FOMC가 다음 고비",
- "title_en": "AI profit worries hit New York and Seoul; this week's FOMC is the next test",
+ "date": "2026-12-07",
+ "session": "한국·뉴욕 12월 4일(금) 마감 기준 — 월요일(7일) 개장 전, 직전 거래일 기준",
+ "title": "급락 뒤 맞는 한 주…FOMC·선물옵션 만기가 겹친 10일이 고비",
+ "title_en": "After Friday's sell-off, Dec 10 brings both the Fed decision and Korea's derivatives expiry",
  "indices": [
   {
    "n": "다우",
@@ -37,7 +37,7 @@
   },
   {
    "h": "고용 지표와 금리",
-   "p": "11월 미국 비농업 일자리는 6000명 줄었다. 시장은 8만~9만 명가량 늘 것으로 봤기 때문에 예상과 크게 어긋났다. 그런데 실업률은 4.1%에서 4.0%로 오히려 내려갔다. 이번 주 8~9일(현지시간) 열리는 연방공개시장위원회(FOMC)가 올해 마지막 금리 결정 자리여서, 엇갈린 고용 신호를 어떻게 해석할지가 관심이다."
+   "p": "11월 미국 비농업 일자리는 6000명 줄었다. 시장은 8만~9만 명가량 늘 것으로 봤기 때문에 예상과 크게 어긋났다. 그런데 실업률은 4.1%에서 4.0%로 오히려 내려갔다. 이번 주 미국 연방공개시장위원회(FOMC)는 현지시간 9일, 한국시간으로는 10일에 금리를 발표한다. 국내 보도들은 시장이 0.25%포인트 인상 가능성을 상당 부분 반영하고 있다고 전한다. 고용은 약해졌는데 금리는 오를 수 있다는, 엇갈린 신호를 어떻게 받아들일지가 관심이다."
   },
   {
    "h": "코스피·코스닥",
@@ -45,7 +45,7 @@
   },
   {
    "h": "오늘의 이슈",
-   "p": "주말 사이 시선은 이번 주 FOMC로 옮겨 갔다. 고용이 약해졌는데도 실업률은 낮아져 금리 방향을 두고 해석이 엇갈린다. 국내에서는 AI 수익성 논란 속에 반도체 대형주가 흔들린 반면, 미국 당국의 양자내성암호(PQC) 전환 권고를 계기로 양자·보안 테마가 급락장에서도 강세를 보였다."
+   "p": "이번 주 국내 증시의 고비는 10일(목)이다. 미국 FOMC 금리 결과가 한국시간 이날 나오고, 같은 날 국내 주가지수 선물·옵션이 함께 만기를 맞는다. 만기일에는 묵혀 둔 포지션을 정리하는 매매가 몰려 지수가 평소보다 크게 흔들릴 수 있다. 지난주 코스피는 5012~5682 사이를 오가며 하루에도 크게 출렁였고, 증권사들은 이번 주 예상 범위를 5000~5900으로 넓게 잡았다. 범위가 넓다는 것 자체가 '불확실하다'는 신호다."
   },
   {
    "h": "주요 종목 흐름",
@@ -70,21 +70,17 @@
    "gl": "주식 사기 판별 게임"
   },
   {
-   "q": "고용 지표가 금리와 채권에 주는 영향",
-   "a": "고용이 약하면 경기 둔화 걱정이 커지고 중앙은행의 금리 결정 예상이 바뀐다. 금리가 오르면 이미 발행된 채권 가격은 보통 내려간다.",
-   "g": "p:bnd:ab",
-   "gl": "채권 둘 중 하나"
+   "q": "선물·옵션 동시 만기일은 왜 흔들릴까?",
+   "a": "만기일에는 그동안 쌓인 선물·옵션 포지션을 정리하면서 현물 주식도 한꺼번에 사고파는 일이 생긴다. 그래서 회사 소식과 상관없이 지수가 출렁일 수 있다. 하루 움직임만 보고 판단하지 않는 연습이 필요하다.",
+   "g": "p:etf:storm",
+   "gl": "ETF 위기 버티기 게임"
   }
  ],
- "summary_en": "On Dec 4, US stocks fell (Dow -0.77%, S&P 500 -1.47%, Nasdaq -2.37%) as reports that OpenAI was missing internal revenue targets revived doubts about AI profits; tech fell more than 3.8% while health care rose. US payrolls fell by 6,000 in November against expectations of a gain, yet unemployment dipped to 4.0%, ahead of the Fed's Dec 8-9 meeting. In Seoul, KOSPI lost 5.01% to 5,241.55 and KOSDAQ 5.92% to 711.39, with sell sidecars in both markets and about 1.34 trillion won of foreign net selling on KOSPI. Quantum-security themes hit the daily limit. This is market education, not investment advice.",
+ "summary_en": "Based on the Dec 4 close: US stocks fell (Dow -0.77%, S&P 500 -1.47%, Nasdaq -2.37%) on renewed doubts about AI profits, and KOSPI lost 5.01% to 5,241.55 while KOSDAQ fell 5.92% to 711.39, with sell sidecars in both markets. US payrolls fell by 6,000 in November, yet unemployment dipped to 4.0%. This week, Dec 10 (Korea time) brings both the FOMC decision, where Korean reports say a 0.25-point hike is largely priced in, and Korea's index futures and options expiry. Brokers put this week's KOSPI range at 5,000-5,900. This is market education, not investment advice.",
  "sources": [
   {
    "n": "MTN — 양대시장 5% 급락 마감시황",
    "u": "https://news.mtn.co.kr/article/2026120416000154087"
-  },
-  {
-   "n": "KB증권 KB think — 12월 4일 마감",
-   "u": "https://kbthink.com/investment/today-pick/2612/261204-2.html"
   },
   {
    "n": "The Star — U.S. stocks close lower",
@@ -95,12 +91,16 @@
    "u": "https://stockanalysis.com/news/us-jobs-report-november-2026/"
   },
   {
-   "n": "이투데이 — 급등락주 짚어보기",
-   "u": "https://www.etoday.co.kr/news/view/2657133"
-  },
-  {
    "n": "CBC뉴스 — 파인텍·라닉스 상한가",
    "u": "https://www.cbci.co.kr/news/articleView.html?idxno=633811"
+  },
+  {
+   "n": "한국경제 — 다음주 주요변수 미리보기",
+   "u": "https://hankyung.com/article/202612040847i"
+  },
+  {
+   "n": "데일리안 — 주간 증시 전망",
+   "u": "https://www.dailian.co.kr/news/view/1723432/FOMC%EB%AC%BC%EA%B0%80%EC%A7%80%ED%91%9C-%EC%99%B8%EC%9D%B8-%ED%83%88%EC%B6%9C-%EB%AA%85%EB%B6%84%EB%90%A0%EA%B9%8C%EC%BD%94-2026"
   }
  ]
 }
