@@ -1,8 +1,8 @@
 {
  "date": "2026-12-06",
- "session": "한국 12월 4일(금) · 뉴욕 12월 4일(금, 현지시간) 마감 기준",
- "title": "AI 수익성 우려에 뉴욕·서울 동반 급락…코스피 5%·나스닥 2.4% 하락",
- "title_en": "AI profit worries hit New York and Seoul: KOSPI -5%, Nasdaq -2.4%",
+ "session": "한국 12월 4일(금) · 뉴욕 12월 4일(금, 현지시간) 마감 기준 — 주말이라 직전 거래일 기준",
+ "title": "AI 수익성 우려에 뉴욕·서울 동반 급락…이번 주 FOMC가 다음 고비",
+ "title_en": "AI profit worries hit New York and Seoul; this week's FOMC is the next test",
  "indices": [
   {
    "n": "다우",
@@ -33,27 +33,27 @@
  "sections": [
   {
    "h": "뉴욕 시장",
-   "p": "4일(현지시간) 뉴욕증시 3대 지수가 모두 내렸다. 엔비디아가 분기 보고서(10-Q) 제출을 미룰 것이라는 보도에 7.81% 급락했고, 오픈AI가 4분기 내부 매출 목표에 못 미친다는 보도가 겹쳐 AI 관련주가 흔들렸다. 업종별로는 정보기술이 3.8% 떨어졌지만 S&P500 11개 업종 가운데 5개는 올랐고 헬스케어가 강했다. 주간으로는 S&P500·다우가 보합, 나스닥은 0.2% 올랐다."
+   "p": "4일(현지시간) 뉴욕증시 3대 지수가 함께 내렸다. 다우는 0.77%, S&P500은 1.47%, 나스닥은 2.37% 하락했다. 오픈AI가 내부 매출 목표에 못 미친다는 보도가 나오면서 'AI가 정말 돈을 벌어 줄까'라는 의문이 다시 커졌고, 정보기술 업종이 3.8% 넘게 떨어지며 하락을 이끌었다. 반면 헬스케어(+1.57%)와 부동산(+0.97%)은 올라, 같은 날에도 업종마다 움직임이 크게 달랐다."
   },
   {
    "h": "고용 지표와 금리",
-   "p": "11월 미국 비농업 고용은 6000명 줄어 예상치(8만6000명 증가)를 크게 밑돌았다. 실업률은 4.0%로 오히려 내려갔다. 시장은 다음 주 연방공개시장위원회(FOMC)의 금리 결정에 주목하고 있다."
+   "p": "11월 미국 비농업 일자리는 6000명 줄었다. 시장은 8만~9만 명가량 늘 것으로 봤기 때문에 예상과 크게 어긋났다. 그런데 실업률은 4.1%에서 4.0%로 오히려 내려갔다. 이번 주 8~9일(현지시간) 열리는 연방공개시장위원회(FOMC)가 올해 마지막 금리 결정 자리여서, 엇갈린 고용 신호를 어떻게 해석할지가 관심이다."
   },
   {
    "h": "코스피·코스닥",
-   "p": "4일 코스피는 5619.51로 출발해 장중 5682.55까지 올랐지만 오후 들어 급락해 276.72포인트(5.01%) 내린 5241.55에 마감했다. 코스닥은 5.92% 내린 711.39. 두 시장 모두 매도 사이드카가 발동됐다. 코스피에서 외국인은 약 9600억 원어치를 순매도했고 기관은 순매수했다. 코스피에서 오른 종목은 120여 개, 내린 종목은 750개를 넘었다."
+   "p": "4일 코스피는 장 초반 강했지만 오후 들어 급락해 5.01% 내린 5241.55에 마감했다. 코스닥은 5.92% 내린 711.39. 두 시장 모두 매도 사이드카가 발동됐다. 코스피에서 외국인은 약 1조3400억 원어치를 순매도했고, 기관(약 2500억 원)과 개인(약 2200억 원)은 순매수했다. 코스닥에서는 기관이 약 4400억 원을 팔았다."
   },
   {
    "h": "오늘의 이슈",
-   "p": "AI 수익성 논란이 다시 불거졌다. 반면 미국 국가안보국(NSA)의 양자내성암호(PQC) 전환 권고와 미국 빅테크 8곳의 지지 성명으로 국내 양자·보안 관련주는 급락장 속에서도 강세를 보였다."
+   "p": "주말 사이 시선은 이번 주 FOMC로 옮겨 갔다. 고용이 약해졌는데도 실업률은 낮아져 금리 방향을 두고 해석이 엇갈린다. 국내에서는 AI 수익성 논란 속에 반도체 대형주가 흔들린 반면, 미국 당국의 양자내성암호(PQC) 전환 권고를 계기로 양자·보안 테마가 급락장에서도 강세를 보였다."
   },
   {
    "h": "주요 종목 흐름",
-   "p": "시가총액 상위 종목 대부분이 크게 밀렸다. 삼성전자와 SK하이닉스는 각각 5%대 급락했다. 전날 미국 필라델피아 반도체지수가 3.90% 올라 오전에는 반도체주가 강했지만 오후에 상승분을 모두 반납했다."
+   "p": "시가총액 상위 종목이 크게 밀렸다. 삼성전자는 6.07% 내린 18만8800원, SK하이닉스는 6.28% 내린 125만3000원에 마감했다. 오전에는 반도체주가 강했지만 오후에 상승분을 모두 반납하고 하락으로 돌아섰다. 같은 날 원·달러 환율은 1322.7원으로 소폭 올랐다."
   },
   {
    "h": "상한가 종목 분석",
-   "p": "라닉스는 미국의 양자내성암호 전환 권고와 자체 보안 반도체 사업 확대 계획이 부각되며 29.99% 오른 1738원으로 상한가를 기록했다. 다만 관리종목 지정 우려도 함께 거론된다. 신성델타테크도 29.97% 오른 4만2500원으로 가격제한폭에 도달했다. 테마로 급등한 종목은 실적이 뒷받침되는지 따로 확인해야 하며, 하루 만에 크게 되돌림이 나올 수 있다."
+   "p": "라닉스는 미국 당국의 양자내성암호 전환 권고로 양자보안 테마에 매수세가 몰리며 29.99% 오른 1738원에 마감했다. 조리로봇 매장 개점 소식이 전해진 파인텍도 29.98% 오른 1474원으로 가격제한폭에 닿았다. 이 밖에 초전도체 테마 종목들도 상한가에 올랐지만, 보도에 따르면 새로운 검증 결과나 실적 근거는 확인되지 않았다. 정책 권고나 매장 개점은 실제 수주·매출로 이어지는 데 시간이 걸리고, 같은 테마 종목은 한꺼번에 급락할 수 있다는 점이 핵심 위험이다."
   }
  ],
  "edu": [
@@ -64,43 +64,43 @@
    "gl": "위기 버티기 게임"
   },
   {
-   "q": "상한가 30%의 뜻",
-   "a": "국내 주식은 하루에 전날 종가 대비 위·아래 30%까지만 움직일 수 있다(가격제한폭). 상한가는 그 끝까지 오른 것이다.",
-   "g": "p:stk:ox",
-   "gl": "주식 OX 스피드"
+   "q": "테마 상한가, 왜 조심해야 할까?",
+   "a": "정책 권고나 소문으로 함께 오른 종목은 실적이 따라오지 않으면 함께 급락할 수 있다. '왜 올랐는지'와 '실제 매출로 이어지는지'를 따로 확인하는 습관이 필요하다.",
+   "g": "p:stk:scam",
+   "gl": "주식 사기 판별 게임"
   },
   {
-   "q": "고용 지표가 주가에 영향을 주는 이유",
-   "a": "고용이 약하면 경기 둔화 걱정이 커지고, 중앙은행의 금리 결정에 대한 예상도 바뀐다. 금리는 주식·채권 가격에 함께 영향을 준다.",
+   "q": "고용 지표가 금리와 채권에 주는 영향",
+   "a": "고용이 약하면 경기 둔화 걱정이 커지고 중앙은행의 금리 결정 예상이 바뀐다. 금리가 오르면 이미 발행된 채권 가격은 보통 내려간다.",
    "g": "p:bnd:ab",
    "gl": "채권 둘 중 하나"
   }
  ],
- "summary_en": "On Dec 4, US stocks fell as Nvidia dropped 7.81% on a report it would delay its quarterly filing and OpenAI was reported to be missing internal revenue targets. US payrolls fell by 6,000 in November vs. +86,000 expected. In Seoul, KOSPI lost 5.01% to 5,241.55 and KOSDAQ 5.92% to 711.39, with sell sidecars triggered in both markets. Quantum-security stocks rose against the trend. This is market education, not investment advice.",
+ "summary_en": "On Dec 4, US stocks fell (Dow -0.77%, S&P 500 -1.47%, Nasdaq -2.37%) as reports that OpenAI was missing internal revenue targets revived doubts about AI profits; tech fell more than 3.8% while health care rose. US payrolls fell by 6,000 in November against expectations of a gain, yet unemployment dipped to 4.0%, ahead of the Fed's Dec 8-9 meeting. In Seoul, KOSPI lost 5.01% to 5,241.55 and KOSDAQ 5.92% to 711.39, with sell sidecars in both markets and about 1.34 trillion won of foreign net selling on KOSPI. Quantum-security themes hit the daily limit. This is market education, not investment advice.",
  "sources": [
   {
-   "n": "뉴스핌 — 뉴욕증시 하락 마감",
-   "u": "https://search.newspim.com/news/view/20261205000019"
+   "n": "MTN — 양대시장 5% 급락 마감시황",
+   "u": "https://news.mtn.co.kr/article/2026120416000154087"
   },
   {
-   "n": "이투데이 — 뉴욕증시 마감 속보",
-   "u": "https://m.news.nate.com/view/20261205n01559"
+   "n": "KB증권 KB think — 12월 4일 마감",
+   "u": "https://kbthink.com/investment/today-pick/2612/261204-2.html"
   },
   {
-   "n": "비즈니스코리아 — 마감시황",
-   "u": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282980"
+   "n": "The Star — U.S. stocks close lower",
+   "u": "https://www.thestar.com.my/news/world/2026/12/05/us-stocks-close-lower"
   },
   {
-   "n": "서울신문 — 마감시황",
-   "u": "https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201"
+   "n": "StockAnalysis — November jobs report",
+   "u": "https://stockanalysis.com/news/us-jobs-report-november-2026/"
   },
   {
-   "n": "한국경제 — 양자보안주 상한가",
-   "u": "https://www.hankyung.com/article/2026120490306"
+   "n": "이투데이 — 급등락주 짚어보기",
+   "u": "https://www.etoday.co.kr/news/view/2657133"
   },
   {
-   "n": "ㅍㅍㅅㅅ — 라닉스 상한가",
-   "u": "https://www.ppss.kr/news/articleView.html?idxno=324964"
+   "n": "CBC뉴스 — 파인텍·라닉스 상한가",
+   "u": "https://www.cbci.co.kr/news/articleView.html?idxno=633811"
   }
  ]
 }
