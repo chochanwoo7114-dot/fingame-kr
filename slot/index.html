@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마켓 슬롯 디펜스 — 운을 전략으로 바꾸는 분산투자 게임 | FINGAME 핀게임</title>
+<meta name="description" content="3x3 시장 슬롯이 무작위로 돌아가도, 자산을 나눠 담으면 살아남습니다. 12개월 동안 가상 자금 1,000만 원을 지키며 분산투자를 몸으로 배우는 무료 금융 교육 게임. 가입·결제·광고 없음.">
+<link rel="canonical" href="https://www.fingame.kr/slot/">
+<meta name="theme-color" content="#0B2A6F">
+<meta property="og:type" content="website"><meta property="og:title" content="마켓 슬롯 디펜스 — 운을 전략으로 | FINGAME">
+<meta property="og:description" content="시장은 못 고르지만 포트폴리오는 고른다. 12판 만에 배우는 분산투자.">
+<meta property="og:url" content="https://www.fingame.kr/slot/">
+<style>
+:root{--b1:#0B2A6F;--b2:#1D4ED8;--g:#FACC15;--ok:#16A34A;--no:#DC2626;--ink:#0f172a;--mute:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:linear-gradient(160deg,#0B2A6F,#1D4ED8 60%,#0EA5E9);color:#fff;min-height:100vh;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a.home{font-weight:900;text-decoration:none;letter-spacing:.04em}
+h1{font-size:30px;margin:18px 0 4px;letter-spacing:-1px}
+.sub{opacity:.9;margin:0 0 16px}
+.panel{background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#EFF6FF;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--b1)}.stat span{font-size:12px;color:var(--mute)}
+.game{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.alloc .row{display:grid;grid-template-columns:86px 1fr 44px 44px 56px;gap:6px;align-items:center;margin-bottom:8px}
+.alloc .nm{font-weight:800}.alloc .nm small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.bar{height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--b2)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.pm{background:#E2E8F0;font-weight:900;height:34px}
+.pct{font-weight:900;text-align:right}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.cell{aspect-ratio:1;border-radius:14px;background:#0B2A6F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;transition:transform .2s}
+.cell small{font-size:11px;opacity:.9;margin-top:2px}
+.cell.hit{outline:4px solid var(--g);transform:scale(1.04)}
+.spin{width:100%;background:var(--g);color:#1e1b4b;font-weight:900;font-size:19px;padding:14px}
+.spin:disabled{opacity:.5;cursor:default}
+.log{font-size:14px;background:#F8FAFC;border-radius:12px;padding:10px;min-height:64px;margin-top:10px}
+.up{color:var(--ok);font-weight:800}.dn{color:var(--no);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.card{background:#fff;border:2px solid var(--b2);border-radius:14px;padding:12px;text-align:left;color:var(--ink)}
+.card b{display:block;color:var(--b1)}.card span{font-size:13px;color:var(--mute)}
+.owned{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.owned span{background:#FEF9C3;color:#713F12;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .panel{max-width:620px;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:6px}
+.btn2{background:var(--b2);color:#fff;font-weight:800;padding:12px 16px}
+.btn3{background:#E2E8F0;font-weight:800;padding:12px 16px;color:var(--ink)}
+.note{font-size:12px;opacity:.85;margin-top:16px;line-height:1.6}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(max-width:760px){.game{grid-template-columns:1fr}.top{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="home" href="/">FINGAME 핀게임</a><span style="font-size:13px;opacity:.85" id="dayTag">무료 · 가입 없음 · 가상 자금</span></header>
+<h1>🎰 마켓 슬롯 디펜스</h1>
+<p class="sub">시장(슬롯)은 고를 수 없지만, 내 포트폴리오는 고를 수 있습니다. 12개월 동안 가상 자금을 지켜 보세요. <b>오늘은 모두 같은 시장</b>이 나옵니다. 하루 첫 판이 <b>오늘의 공식 기록</b>이고, 그다음 판은 연습입니다.</p>
+
+<div class="panel" id="main">
+  <div class="top">
+    <div class="stat"><b id="sMonth">1 / 12</b><span>월(라운드)</span></div>
+    <div class="stat"><b id="sVal">10,000,000</b><span>내 자산(가상 원)</span></div>
+    <div class="stat"><b id="sRet">0.0%</b><span>누적 수익률</span></div>
+    <div class="stat"><b id="sBest">-</b><span>내 최고 기록</span></div>
+  </div>
+  <div class="game">
+    <div class="alloc" aria-label="자산 배분">
+      <b>① 자산 나눠 담기 (10% 단위, 합계 100%)</b>
+      <div id="rows" style="margin-top:10px"></div>
+      <div class="owned" id="owned" aria-label="보유한 투자 원칙 카드"></div>
+    </div>
+    <div>
+      <b>② 레버를 당겨 이번 달 시장 보기</b>
+      <div class="reel" id="reel" aria-live="polite"></div>
+      <button class="spin" id="spin">레버 당기기 ▶</button>
+      <div class="legend" id="legend"></div>
+      <div class="log" id="log" aria-live="polite">배분을 정하고 레버를 당기세요. 4·8·12월에는 <b>위기 웨이브</b>가 옵니다.</div>
+    </div>
+  </div>
+</div>
+<p class="note">이 게임은 금융 교육용 시뮬레이션입니다. 시장 움직임은 연습용으로 무작위로 만든 가상 수치이며, 실제 상품의 수익률이 아니고 투자 권유가 아닙니다. 돈을 걸거나 아이템을 사는 기능이 없습니다. 기록은 이 기기에만 저장됩니다. 더 자세한 경제 기사는 thedailymoney.com에서 확인하세요.</p>
+</div>
+
+<div class="modal" id="mPick" role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="panel">
+  <h2 id="pickH" style="margin:0;color:#0B2A6F">투자 원칙 카드 한 장 고르기</h2>
+  <p style="margin:6px 0 0;color:#64748b">고른 원칙은 게임이 끝날 때까지 계속 적용됩니다.</p>
+  <div class="cards" id="cards"></div>
+</div></div>
+
+<div class="modal" id="mEnd" role="dialog" aria-modal="true" aria-labelledby="endH"><div class="panel" id="endBody"></div></div>
+
+<script>
+(function(){
+'use strict';
+function $(i){return document.getElementById(i)}
+function won(n){return Math.round(n).toLocaleString('ko-KR')}
+// 오늘 날짜로 정해지는 난수: 같은 날 모든 사람이 같은 시장을 만난다
+var d=new Date(),dayNo=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,6))/864e5)+1,todayKey=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+var A=[{k:'dep',n:'예금',d:'안전·낮은 이자'},{k:'bond',n:'채권',d:'금리 따라 출렁'},{k:'stock',n:'주식',d:'경기 따라 크게'},{k:'coin',n:'가상자산',d:'가장 크게 출렁'}];
+// 상징: 자산별 월 수익률 영향(%)
+var S=[
+ {i:'📈',t:'경기 호황',e:{dep:0,bond:-0.5,stock:4,coin:6}},
+ {i:'📉',t:'경기 둔화',e:{dep:0,bond:1,stock:-4,coin:-6}},
+ {i:'🏦',t:'금리 인상',e:{dep:0.2,bond:-2,stock:-1.5,coin:-3}},
+ {i:'💸',t:'금리 인하',e:{dep:-0.1,bond:2,stock:2,coin:3}},
+ {i:'🚀',t:'코인 열풍',e:{dep:0,bond:0,stock:0.5,coin:12}},
+ {i:'💥',t:'코인 급락',e:{dep:0,bond:0.3,stock:-0.5,coin:-15}},
+ {i:'🛡️',t:'조용한 시장',e:{dep:0,bond:0.3,stock:0.5,coin:0}},
+ {i:'🌍',t:'수출 호조',e:{dep:0,bond:0,stock:2.5,coin:1}}
+];
+var alloc={dep:40,bond:20,stock:30,coin:10},val=10000000,principal=10000000,month=1,owned=[],hist=[],spinning=false;
+var CARDS=[
+ {k:'shield',n:'분산의 방패',d:'네 자산 모두 10% 이상 담으면 그달 손실 30% 줄임'},
+ {k:'dca',n:'적립식 투자',d:'매달 가상 30만 원을 더 넣음'},
+ {k:'stop',n:'손실 한도 규칙',d:'한 자산의 한 달 손실을 -8%에서 멈춤'},
+ {k:'long',n:'장기 보유',d:'주식 비중 40% 이상이면 주식에 매달 +1%'},
+ {k:'cushion',n:'현금 쿠션',d:'예금 이자 2배, 위기 웨이브 피해 절반'},
+ {k:'rebal',n:'리밸런싱 보너스',d:'배분을 바꾼 달은 수수료 없이 +0.3%'}
+];
+var prevAlloc=JSON.stringify(alloc);
+function has(k){return owned.indexOf(k)>-1}
+function draw(){
+  $('rows').innerHTML=A.map(function(a){return '<div class="row"><div class="nm">'+a.n+'<small>'+a.d+'</small></div><div class="bar"><i style="width:'+alloc[a.k]+'%"></i></div><button class="pm" data-k="'+a.k+'" data-d="-10" aria-label="'+a.n+' 10% 줄이기">−</button><button class="pm" data-k="'+a.k+'" data-d="10" aria-label="'+a.n+' 10% 늘리기">+</button><div class="pct">'+alloc[a.k]+'%</div></div>'}).join('')+'<div style="font-size:13px;color:#64748b">합계 '+sum()+'% '+(sum()===100?'✅':'— 100%가 되어야 레버를 당길 수 있어요')+'</div>';
+  $('sMonth').textContent=Math.min(month,12)+' / 12';$('sVal').textContent=won(val);
+  var r=(val/principal-1)*100;$('sRet').textContent=(r>=0?'+':'')+r.toFixed(1)+'%';
+  $('spin').disabled=spinning||sum()!==100||month>12;
+  $('owned').innerHTML=owned.map(function(k){return '<span>'+CARDS.filter(function(c){return c.k===k})[0].n+'</span>'}).join('');
+  try{var b=localStorage.getItem('fg-slot-best');$('sBest').textContent=b?(b>0?'+':'')+b+'%':'-';}catch(e){}
+}
+function sum(){return alloc.dep+alloc.bond+alloc.stock+alloc.coin}
+$('rows').addEventListener('click',function(e){var b=e.target.closest('.pm');if(!b||spinning)return;var k=b.dataset.k,dl=+b.dataset.d;var nv=alloc[k]+dl;if(nv<0||nv>100)return;if(dl>0&&sum()>=100)return;alloc[k]=nv;draw();});
+$('legend').innerHTML=S.map(function(s){return '<span>'+s.i+' '+s.t+'</span>'}).join('');
+function reel(cells,hits){$('reel').innerHTML=cells.map(function(c,i){return '<div class="cell'+(hits.indexOf(i)>-1?' hit':'')+'">'+S[c].i+'<small>'+S[c].t+'</small></div>'}).join('')}
+reel([6,6,6,6,6,6,6,6,6],[]);
+var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+$('spin').onclick=function(){
+  if(spinning||sum()!==100||month>12)return;spinning=true;draw();
+  var cells=[],n=0,iv=setInterval(function(){var t=[];for(var i=0;i<9;i++)t.push(Math.floor(Math.random()*S.length));reel(t,[]);if(++n>7){clearInterval(iv);finish();}},90);
+  function finish(){
+    for(var i=0;i<9;i++)cells.push(Math.floor(rnd()*S.length));
+    var hits=[],jack=[];LINES.forEach(function(L){if(cells[L[0]]===cells[L[1]]&&cells[L[1]]===cells[L[2]]){hits=hits.concat(L);jack.push(cells[L[0]]);}});
+    reel(cells,hits);
+    var ret={dep:has('cushion')?0.5:0.25,bond:0,stock:0,coin:0};
+    cells.forEach(function(c){for(var k in ret)ret[k]+=S[c].e[k]/3;});
+    jack.forEach(function(c){for(var k in ret)ret[k]+=S[c].e[k]*2;});
+    var crisis=(month%4===0),msg='';
+    if(crisis){var f=has('cushion')?0.5:1;ret.bond-=2*f;ret.stock-=9*f;ret.coin-=20*f;msg+='<b class="dn">⚠ 위기 웨이브!</b> 위험 자산이 크게 흔들렸습니다. ';}
+    if(has('long')&&alloc.stock>=40)ret.stock+=1;
+    if(has('stop'))for(var k2 in ret)ret[k2]=Math.max(ret[k2],-8);
+    var r=0;for(var k3 in ret)r+=alloc[k3]/100*ret[k3];
+    if(r<0&&has('shield')&&A.every(function(a){return alloc[a.k]>=10})){r*=0.7;msg+='🛡️ 분산의 방패가 손실을 줄였습니다. ';}
+    if(has('rebal')&&JSON.stringify(alloc)!==prevAlloc){r+=0.3;}
+    prevAlloc=JSON.stringify(alloc);
+    val=val*(1+r/100);if(has('dca')){val+=300000;principal+=300000;}
+    hist.push(r);
+    if(jack.length)msg+='<b>🎯 한 줄 완성!</b> '+jack.map(function(c){return S[c].t}).join(', ')+' 효과 3배. ';
+    msg+='이번 달 내 수익률 <span class="'+(r>=0?'up':'dn')+'">'+(r>=0?'+':'')+r.toFixed(2)+'%</span> · 주식 '+ret.stock.toFixed(1)+'% · 가상자산 '+ret.coin.toFixed(1)+'%';
+    $('log').innerHTML=msg;
+    month++;spinning=false;draw();
+    if(month>12)return end();
+    if(month===4||month===7||month===10)pick();
+  }
+};
+function pick(){var pool=CARDS.filter(function(c){return !has(c.k)}),ch=[];while(ch.length<3&&pool.length){ch.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);}
+  $('cards').innerHTML=ch.map(function(c){return '<button class="card" data-k="'+c.k+'"><b>'+c.n+'</b><span>'+c.d+'</span></button>'}).join('');$('mPick').classList.add('on');$('cards').querySelector('button').focus();}
+$('cards').onclick=function(e){var b=e.target.closest('.card');if(!b)return;owned.push(b.dataset.k);$('mPick').classList.remove('on');draw();};
+function grid(){return hist.map(function(x){return x>=1?'🟩':x>=0?'🟨':x>-3?'🟧':'🟥'}).join('')}
+function end(){
+  var r=(val/principal-1)*100;
+  // 비교: 같은 시장에서 예금만 / 가상자산만
+  var official=false;try{if(localStorage.getItem('fg-slot-day')!==todayKey){official=true;localStorage.setItem('fg-slot-day',todayKey);localStorage.setItem('fg-slot-today',JSON.stringify({r:+r.toFixed(1),g:grid()}));localStorage.setItem('fg:slotm',JSON.stringify(todayKey));}}catch(e){}
+  try{var best=localStorage.getItem('fg-slot-best');if(best===null||r>+best)localStorage.setItem('fg-slot-best',r.toFixed(1));}catch(e){}
+  var worst=Math.min.apply(null,hist),grade=r>=15?'S':r>=8?'A':r>=3?'B':r>=0?'C':'D';
+  $('endBody').innerHTML='<h2 id="endH" style="margin:0;color:#0B2A6F">마켓 슬롯 #'+dayNo+' 결과: '+grade+' 등급</h2><p style="margin:4px 0 0;font-size:13px;font-weight:800;color:'+(official?'#B45309':'#64748b')+'">'+(official?'🏅 오늘의 공식 기록':'연습 판 (공식 기록은 하루 첫 판)')+'</p><p style="font-size:26px;letter-spacing:2px;margin:8px 0 0">'+grid()+'</p><p style="font-size:28px;font-weight:900;margin:8px 0;color:'+(r>=0?'#16A34A':'#DC2626')+'">'+(r>=0?'+':'')+r.toFixed(1)+'% · '+won(val)+'원</p><p style="color:#64748b;font-size:13px;margin:0">넣은 원금 '+won(principal)+'원 기준 수익률</p>'+
+   '<p style="color:#334155">가장 나빴던 달 '+worst.toFixed(1)+'%. 위기 웨이브는 위험 자산을 한꺼번에 흔듭니다. 네 자산에 나눠 담으면 한 번의 사고가 전부를 무너뜨리지 못합니다 — 이것이 <b>분산투자</b>입니다.</p>'+
+   '<p style="color:#334155;font-size:14px">오늘 배운 개념: 분산투자 · 위험과 수익 · 리밸런싱 · 적립식 투자</p>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn2" id="again">다시 하기</button><button class="btn3" id="share">기록 공유</button><a class="btn3" href="/" style="text-decoration:none">다른 게임</a><a class="btn3" href="https://kidsmoneyai.com/?utm_source=fingame&utm_medium=slot" style="text-decoration:none">용돈학교에서 더 배우기</a></div>';
+  $('mEnd').classList.add('on');
+  $('again').onclick=function(){location.reload()};
+  $('share').onclick=function(){var t='마켓 슬롯 #'+dayNo+' '+grade+'등급 '+(r>=0?'+':'')+r.toFixed(1)+'%\n'+grid()+'\n오늘은 모두 같은 시장 — 너도 지켜 봐 👉 https://www.fingame.kr/slot/';if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('share').textContent='복사됨 ✓'});};
+}
+$('dayTag').textContent='마켓 슬롯 #'+dayNo+' · 무료 · 가입 없음';
+draw();
+})();
+</script>
+<!-- BAROAPP-WIDGET START -->
+<div id="baroapp-widget"></div>
+<script src="https://baroapp.kr/embed/widget.js" data-site="fingame" defer></script>
+<!-- BAROAPP-WIDGET END -->
+</body>
+</html>

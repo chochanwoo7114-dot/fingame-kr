@@ -337,6 +337,10 @@ main section h3{font-size:clamp(19px,1.6vw,22px);font-weight:700}
 <figure class="h3-logo" aria-label="FINGAME 로고"><img src="" data-fg alt="FINGAME 마크 — F와 상승 화살표, 코인을 결합한 심볼" width="242" height="225"><b class="fg-word"><span class="f">FIN</span><span class="g">GAME</span></b><small>fingame.kr</small></figure>
 <div class="h3-kpi" aria-label="핵심 숫자"><div><b>110판</b><span>무료 교육 게임</span></div><div><b>1판 1개념</b><span>3분마다 하나씩</span></div><div><b>0원</b><span>가입·결제·광고</span></div><div><b>50편</b><span>5세~40대 나이별 과정</span></div></div></div></section>
 
+<!-- FINGAME-SLOT START -->
+<div style="max-width:1180px;margin:18px auto;padding:0 16px"><a href="/slot/" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;text-decoration:none;background:linear-gradient(120deg,#0B2A6F,#1D4ED8);color:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 10px 30px rgba(11,42,111,.25)"><span><b style="display:block;font-size:20px">🎰 신작 · 마켓 슬롯 디펜스</b><span style="opacity:.9;font-size:14px">시장은 운, 포트폴리오는 전략 — 12판 만에 배우는 분산투자. 오늘은 모두 같은 시장!</span><span id="slotToday" style="display:block;font-size:13px;margin-top:4px;color:#FDE68A"></span></span><span style="background:#FACC15;color:#1e1b4b;font-weight:900;border-radius:12px;padding:10px 16px">지금 플레이 →</span></a></div>
+<script>try{var t=JSON.parse(localStorage.getItem('fg-slot-today')||'null'),k=new Date();k=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');if(t&&localStorage.getItem('fg-slot-day')===k)document.getElementById('slotToday').textContent='오늘 내 기록 '+(t.r>=0?'+':'')+t.r+'% '+t.g;}catch(e){}</script>
+<!-- FINGAME-SLOT END -->
 <section id="play" aria-labelledby="play-h"><div class="u-wrap">
  <div class="sec-head"><p class="eyebrow">게임기</p><div><h2 id="play-h">왼쪽에서 고르고, 바로 플레이</h2><p>키보드는 스페이스·방향키·숫자, 휴대폰은 누르기·밀기. 기록은 이 기기에만 남습니다.</p></div></div>
  <div class="machine">
@@ -1255,7 +1259,7 @@ const st=S.get('streak',{last:'',n:0,best:0});if(st.last!==today){st.n=st.last==
 $('stDays').textContent=st.n;$('stBest').textContent='최고 '+st.best+'일';
 const ar=()=>S.get('arena',{p:0,w:0,b:null}),ac=()=>S.get('ac',{}),gd=()=>S.get('guild',null);
 const mday=S.get('mday',{d:'',a0:0,c0:0});if(mday.d!==today){mday.d=today;mday.a0=ar().p;mday.c0=Object.keys(ac()).length;S.set('mday',mday)}
-const MIS=[['투자 대결 1판','#arena',()=>ar().p-mday.a0>=1],['아카데미 2편 완료','#academy',()=>Object.keys(ac()).length-mday.c0>=2],['뉴스 퀴즈 풀기','#news',()=>S.get('nwq',0)===today]];
+const MIS=[['투자 대결 1판','#arena',()=>ar().p-mday.a0>=1],['아카데미 2편 완료','#academy',()=>Object.keys(ac()).length-mday.c0>=2],['뉴스 퀴즈 풀기','#news',()=>S.get('nwq',0)===today],['마켓 슬롯 공식 1판','/slot/',()=>S.get('slotm','')===today]];
 const BAD=[['첫 출석',()=>true],['3일 연속',()=>st.best>=3],['7일 연속',()=>st.best>=7],['대결 첫 승',()=>ar().w>=1],['대결 10판',()=>ar().p>=10],['아카데미 10편',()=>Object.keys(ac()).length>=10],['아카데미 50편',()=>Object.keys(ac()).length>=50],['길드원',()=>!!gd()],['완주 150',()=>Object.keys(ac()).length>=150]];
 function draw(){$('stMis').innerHTML=MIS.map(m=>{const ok=m[2]();return`<li class="${ok?'done':''}">${ok?'✅':'⬜'} <a href="${m[1]}">${m[0]}</a><b>${ok?'완료':'진행 전'}</b></li>`}).join('');
  $('stBadges').innerHTML=BAD.map(b=>`<span class="${b[1]()?'on':''}">${b[1]()?'🏅':'🔒'} ${b[0]}</span>`).join('');card()}
@@ -1296,5 +1300,10 @@ if(base)show(base);
 if(location.protocol!=='file:')fetch('data/market.json?v='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.title&&(!base||d.date>=base.date))show(d)}).catch(()=>{});
 })();
 </script>
+
+<!-- BAROAPP-WIDGET START -->
+<div id="baroapp-widget"></div>
+<script src="https://baroapp.kr/embed/widget.js" data-site="fingame" defer></script>
+<!-- BAROAPP-WIDGET END -->
 </body>
 </html>
