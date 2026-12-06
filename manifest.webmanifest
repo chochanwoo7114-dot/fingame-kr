@@ -1,0 +1,17 @@
+{
+  "name": "FINGAME 핀게임 — 게임으로 배우는 무료 금융 교육",
+  "short_name": "핀게임",
+  "description": "무료 경제 게임 10판, 실시간 투자 대결, 길드, 뉴스 퀴즈",
+  "lang": "ko",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1A3F",
+  "theme_color": "#0A1A3F",
+  "icons": [
+    {"src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "pwa/icon-192-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "pwa/icon-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
