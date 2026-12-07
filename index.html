@@ -1687,7 +1687,7 @@ function build(){
 function init(){cfg();var made=0;try{made=wrap()}catch(e){}var adders=[].some.call(document.querySelectorAll('button'),function(b){return /(장바구니|^(책\s*)?담기$)/.test(norm(b.textContent))});if(!made&&!adders&&!items.length&&!C.always)return;build();document.documentElement.setAttribute('data-gcart',made)}
 if(document.readyState==='complete')setTimeout(init,600);else addEventListener('load',function(){setTimeout(init,600)});
 })();</script><!--/gip-cart--><!--gip-gap2cm-->
-<style id="gip-gap2cm-css">html body .g2c-b.g2c-b.g2c-b.g2c-b{margin-top:2cm!important;margin-bottom:2cm!important}html body .g2c-f.g2c-f.g2c-f{row-gap:2cm!important}html body .g2c-f>.g2c-b.g2c-b.g2c-b.g2c-b.g2c-b{margin-top:0!important;margin-bottom:0!important}</style>
+<style id="gip-gap2cm-css">html body #gip-fambanner .gfb-grid.gfb-grid{row-gap:2cm!important}html body #gip-fambanner .gfb-h{margin-bottom:2cm!important}html body .g2c-b.g2c-b.g2c-b.g2c-b{margin-top:2cm!important;margin-bottom:2cm!important}html body .g2c-f.g2c-f.g2c-f{row-gap:2cm!important}html body .g2c-f>.g2c-b.g2c-b.g2c-b.g2c-b.g2c-b{margin-top:0!important;margin-bottom:0!important}</style>
 <script id="gip-gap2cm-js">(function(){
 var SKIP=/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT|HEADER|FOOTER|META)$/;
 function ok(e){if(SKIP.test(e.tagName))return false;if(e.matches('.gip-family,.skip,[class*="skip"],[hidden],#gbr,.gbr,.csd,[class*="toast"]'))return false;var s=getComputedStyle(e);if(s.display==='none'||s.display==='contents'||s.position==='fixed'||s.position==='absolute'||s.position==='sticky')return false;if(/^inline/.test(s.display)&&s.display!=='inline-block')return false;return e.getBoundingClientRect().height>8}
