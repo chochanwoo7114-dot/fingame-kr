@@ -546,13 +546,13 @@ main section h3{font-size:clamp(19px,1.6vw,22px);font-weight:700}
 #gip-fambanner .gfb-save{font:700 14px/1 inherit;padding:11px 16px;border:1.5px solid #111;background:#fff;color:#111;border-radius:8px;cursor:pointer}
 #gip-fambanner .gfb-save:hover{background:#111;color:#fff}
 #gip-fambanner .gfb-box{border:1.5px solid #d1d5db;border-radius:14px;padding:14px;background:#fff}
-#gip-fambanner .gfb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
-#gip-fambanner .gfb-grid a{display:flex;align-items:center;gap:14px;min-height:96px;padding:12px 16px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+#gip-fambanner .gfb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;list-style:none;margin:0;padding:0}
+#gip-fambanner .gfb-grid li{display:flex}#gip-fambanner .gfb-grid a{flex:1;display:flex;align-items:center;gap:14px;min-height:108px;padding:12px 16px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 #gip-fambanner .gfb-grid a:hover,#gip-fambanner .gfb-grid a:focus-visible{border-color:#1F3A93;box-shadow:0 4px 14px rgba(17,24,39,.10)}
 #gip-fambanner .gfb-grid img{width:60px;height:60px;flex:none;object-fit:contain}
 #gip-fambanner .gfb-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
-#gip-fambanner .gfb-en{color:#C8102E;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gip-fambanner .gfb-ko{color:#1F3A93;font-weight:800;font-size:14px;margin-top:2px}
+#gip-fambanner .gfb-en{color:#C8102E;font-weight:900;font-size:24px;line-height:1.12;letter-spacing:.01em;margin:3px 0 1px;word-break:keep-all;overflow-wrap:anywhere}
+#gip-fambanner .gfb-ko{color:#1F3A93;font-weight:800;font-size:14px}
 #gip-fambanner .gfb-ti{color:#111;font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gip-fambanner .gfb-msg{font-size:13px;color:#1F3A93;min-height:1em;margin:8px 0 0}
 @media(max-width:1000px){#gip-fambanner .gfb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -596,7 +596,7 @@ var g=document.getElementById("gfb-grid");if(!g||g.children.length)return;
 var here=location.hostname.replace(/^www\./,"")+location.pathname.replace(/\.html$|\/$/,"");
 g.innerHTML=S.map(function(s){
   var cur=(s[4].replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"")===here)?' aria-current="page"':'';
-  return '<li><a href="'+s[4]+'"'+cur+' aria-label="'+s[1]+' '+s[2]+' — '+s[3]+'"><img src="'+B+s[0]+'.webp" alt="" width="60" height="60" loading="lazy" decoding="async" crossorigin="anonymous"><span class="gfb-t"><b class="gfb-en">'+s[1]+'</b><span class="gfb-ko">'+s[2]+'</span><span class="gfb-ti">'+s[3]+'</span></span></a></li>';
+  return '<li><a href="'+s[4]+'"'+cur+' aria-label="'+s[1]+' '+s[2]+' — '+s[3]+'"><img src="'+B+s[0]+'.webp" alt="" width="60" height="60" loading="lazy" decoding="async" crossorigin="anonymous"><span class="gfb-t"><span class="gfb-ko">'+s[2]+'</span><b class="gfb-en">'+s[1]+'</b><span class="gfb-ti">'+s[3]+'</span></span></a></li>';
 }).join("");
 var btn=document.getElementById("gfb-save"),msg=document.getElementById("gfb-msg");
 function load(u){return new Promise(function(ok){var i=new Image();i.crossOrigin="anonymous";i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
@@ -616,9 +616,9 @@ btn&&btn.addEventListener("click",function(){
       x.strokeStyle="#d1d5db";x.lineWidth=1.5;rr(x,0,bx,by,CW,CH,14);x.stroke();
       if(imgs[i])x.drawImage(imgs[i],bx+22,by+(CH-100)/2,100,100);
       var tx=bx+144,mw=CW-144-20;x.textBaseline="alphabetic";
-      x.fillStyle="#C8102E";x.font="900 26px "+F;x.fillText(fitText(x,s[1],mw),tx,by+50);
-      x.fillStyle="#1F3A93";x.font="800 21px "+F;x.fillText(fitText(x,s[2],mw),tx,by+86);
-      x.fillStyle="#111";x.font="500 18px "+F;x.fillText(fitText(x,s[3],mw),tx,by+118);
+      x.fillStyle="#1F3A93";x.font="800 21px "+F;x.fillText(fitText(x,s[2],mw),tx,by+40);
+      x.fillStyle="#C8102E";x.font="900 39px "+F;x.fillText(fitText(x,s[1],mw),tx,by+86);
+      x.fillStyle="#111";x.font="500 18px "+F;x.fillText(fitText(x,s[3],mw),tx,by+120);
     });
     cv.toBlob(function(blob){
       var name="GIP_패밀리_홈페이지_배너_24.png";
