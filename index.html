@@ -1453,7 +1453,7 @@ function nameFor(el,txt){
   if(card){var hs=card.querySelectorAll('h2,h3,h4,h5,strong,b,dt,th');for(var i=0;i<hs.length;i++){var t=norm(hs[i].textContent);if(t&&!hasP(t)&&t.length<=40){nm=t;break}}}}
  if(!nm){var e=el;for(var k=0;k<3&&e&&!nm;k++){var pv=e.previousElementSibling;while(pv&&!nm){var t2=norm(pv.textContent);if(t2&&!hasP(t2)&&t2.length<=30)nm=t2;pv=pv.previousElementSibling}e=e.parentElement}}
  if(!nm){var sec=el.closest('section');var h2=sec&&sec.querySelector('h2,h3');nm=h2?norm(h2.textContent).slice(0,40):SITE}
- var lbt=el.closest('label');var v=((lbt?lbt.textContent:txt).match(/(전자책|소장판|종이책|정기구독|연간|월간|1년|6개월|3개월)/)||[])[1];
+ var lbt=el.closest('label');var vt=lbt?lbt.textContent:(el.textContent+' '+((el.parentElement&&el.parentElement.textContent.length<24)?el.parentElement.textContent:''));var v=(vt.match(/(전자책|소장판|종이책|정기구독|연간|월간|1년|6개월|3개월)/)||[])[1];
  if(v&&nm.indexOf(v)<0)nm+=' · '+v;
  var ms=(C.monthly||[]);for(var mi=0;mi<ms.length;mi++){if(el.closest(ms[mi]))unit='월'}
  var nx=el.nextElementSibling;if(nx&&/^\s*\/?\s*(월|매월|month)/.test(norm(nx.textContent)))unit='월';
