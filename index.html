@@ -535,6 +535,110 @@ main section h3{font-size:clamp(19px,1.6vw,22px);font-weight:700}
  <p class="notice" style="margin-top:24px">이 게임들은 경제 개념을 익히기 위한 교육용 놀이이며 특정 상품의 매수·매도를 권하지 않습니다. <b>투자 권유 아님.</b> 더 자세한 기사는 <a href="https://thedailymoney.com">thedailymoney.com</a>에서 확인하세요.</p>
 </div></section>
 </main>
+<!--gip-fambanner-->
+<style id="gfb-css">
+#gip-fambanner{background:#fff;color:#111;padding:48px 0;border-top:1px solid #e5e7eb;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
+#gip-fambanner *{box-sizing:border-box}
+#gip-fambanner .gfb-w{max-width:1240px;margin:0 auto;padding:0 16px}
+#gip-fambanner .gfb-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:0 0 18px}
+#gip-fambanner .gfb-h h2{margin:0;font-family:inherit;font-size:22px;line-height:1.3;color:#111;font-weight:800;letter-spacing:-.01em}
+#gip-fambanner .gfb-h p{margin:4px 0 0;font-size:14px;color:#444}
+#gip-fambanner .gfb-save{font:700 14px/1 inherit;padding:11px 16px;border:1.5px solid #111;background:#fff;color:#111;border-radius:8px;cursor:pointer}
+#gip-fambanner .gfb-save:hover{background:#111;color:#fff}
+#gip-fambanner .gfb-box{border:1.5px solid #d1d5db;border-radius:14px;padding:14px;background:#fff}
+#gip-fambanner .gfb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+#gip-fambanner .gfb-grid a{display:flex;align-items:center;gap:14px;min-height:96px;padding:12px 16px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+#gip-fambanner .gfb-grid a:hover,#gip-fambanner .gfb-grid a:focus-visible{border-color:#1F3A93;box-shadow:0 4px 14px rgba(17,24,39,.10)}
+#gip-fambanner .gfb-grid img{width:60px;height:60px;flex:none;object-fit:contain}
+#gip-fambanner .gfb-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+#gip-fambanner .gfb-en{color:#C8102E;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gip-fambanner .gfb-ko{color:#1F3A93;font-weight:800;font-size:14px;margin-top:2px}
+#gip-fambanner .gfb-ti{color:#111;font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gip-fambanner .gfb-msg{font-size:13px;color:#1F3A93;min-height:1em;margin:8px 0 0}
+@media(max-width:1000px){#gip-fambanner .gfb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#gip-fambanner .gfb-grid{grid-template-columns:1fr}}
+</style>
+<section id="gip-fambanner" aria-labelledby="gfb-title"><div class="gfb-w">
+  <div class="gfb-h"><div><h2 id="gfb-title">GIP 패밀리 홈페이지 24</h2><p>배너를 누르면 해당 홈페이지로 이동합니다.</p></div>
+  <button type="button" class="gfb-save" id="gfb-save">전체 배너 이미지로 저장</button></div>
+  <div class="gfb-box"><ul class="gfb-grid" id="gfb-grid"></ul></div>
+  <p class="gfb-msg" id="gfb-msg" role="status"></p>
+</div></section>
+<script id="gfb-js">
+(function(){
+var B="https://baroapp.kr/brand/family/";
+var S=[
+["gip","GIP","GIP 지주","24개 패밀리 사이트의 관문","https://globalinvestpartner.com"],
+["intelcore","INTELCORE","인텔코어","경제 인텔리전스·투자 교육 허브","https://intelcore.kr"],
+["qlens","Q-LENS","큐렌즈","숫자로 읽는 정량 증권 분석 교육","https://intelcore.kr/qlens"],
+["bizauto","BIZAUTO","일손덜기","중소기업 업무 자동화","https://bizauto.co.kr"],
+["policy","POLICY FUND","정책자금","기업 정책자금 자격 진단·찾기","https://policyfund.co.kr"],
+["bojo24","BOJO24","보조24","내가 받을 정부 지원금 3분 조회","https://bojo24.co.kr"],
+["kids","KIDSMONEY","용돈학교","어린이·청소년 금융 아카데미","https://kidsmoneyai.com"],
+["news","NEWSENGINE","뉴스엔진","매체 운영·보도자료·IR 스튜디오","https://newsengineai.com"],
+["solo","SOLO AI","나홀로사장","1인 창조기업 홈페이지","https://intelcore.kr/solo/"],
+["matgim","MATGIM AI","맡김AI","말 한마디로 끝내는 AI 비서","https://matgimai.com"],
+["baroapp","BARO APP","바로앱","설치 없이 바로 쓰는 앱 백화점","https://baroapp.kr"],
+["fingame","FINGAME","핀게임","게임으로 배우는 무료 금융 교육","https://www.fingame.kr"],
+["aitx","GIP-AITX","일터새단장","중소기업 AI 전환 프로그램","https://www.gipax.kr"],
+["agentbuild","AGENT BUILD","밤낮 상담원","업종별 AI 에이전트 구축","https://www.gipax.kr/agentbuild"],
+["agentops","AGENT OPS","척척일꾼","AI 에이전트 운영·사람 승인","https://www.gipax.kr/agentops"],
+["vibe","VIBE BUILD","말로뚝딱","코딩 몰라도 AI로 앱·게임","https://www.gipax.kr/vibe"],
+["saas","MICRO SAAS","알짜 앱 가게","AI 구독 도구 기획·개발·운영","https://www.gipax.kr/saas"],
+["d2c","D2C LAB","내 상표 가게","AI로 운영하는 온라인 브랜드","https://www.gipax.kr/d2c"],
+["crew","MONTHLY CREW","단골제작소","월 정액 디자인·영상·카피","https://www.gipax.kr/crew"],
+["lens","LENS AI","찰칵사진관","AI 프로필·제품 사진 스튜디오","https://www.gipax.kr/lens"],
+["content","CONTENT FACTORY","콘텐츠방앗간","AI 콘텐츠 에이전시","https://www.gipax.kr/content"],
+["creator","CREATOR SCHOOL","경력책방","지식 크리에이터 과정","https://www.gipax.kr/creator"],
+["niche","NICHE LAB","한우물기술소","한 업종 전문 AI 도입 컨설팅","https://www.gipax.kr/niche"],
+["reserve","GIP RESERVE","사전예약센터","책·구독·AI 비서 통합 사전 예약","https://www.gipax.kr/reserve"]];
+var g=document.getElementById("gfb-grid");if(!g||g.children.length)return;
+var here=location.hostname.replace(/^www\./,"")+location.pathname.replace(/\.html$|\/$/,"");
+g.innerHTML=S.map(function(s){
+  var cur=(s[4].replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"")===here)?' aria-current="page"':'';
+  return '<li><a href="'+s[4]+'"'+cur+' aria-label="'+s[1]+' '+s[2]+' — '+s[3]+'"><img src="'+B+s[0]+'.webp" alt="" width="60" height="60" loading="lazy" decoding="async" crossorigin="anonymous"><span class="gfb-t"><b class="gfb-en">'+s[1]+'</b><span class="gfb-ko">'+s[2]+'</span><span class="gfb-ti">'+s[3]+'</span></span></a></li>';
+}).join("");
+var btn=document.getElementById("gfb-save"),msg=document.getElementById("gfb-msg");
+function load(u){return new Promise(function(ok){var i=new Image();i.crossOrigin="anonymous";i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
+function rr(x,c,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function fitText(x,t,max){if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+"…").width>max)t=t.slice(0,-1);return t+"…"}
+btn&&btn.addEventListener("click",function(){
+  btn.disabled=true;msg.textContent="고화질 이미지를 만드는 중입니다…";
+  Promise.all(S.map(function(s){return load(B+s[0]+".webp")})).then(function(imgs){
+    var K=4,C=4,R=6,CW=560,CH=150,G=16,P=40,HD=90,W=P*2+C*CW+(C-1)*G,H=P*2+HD+R*CH+(R-1)*G;
+    var cv=document.createElement("canvas");cv.width=W*K;cv.height=H*K;var x=cv.getContext("2d");x.scale(K,K);
+    x.fillStyle="#fff";x.fillRect(0,0,W,H);
+    var F='"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    x.fillStyle="#111";x.font="800 34px "+F;x.textBaseline="alphabetic";x.fillText("GIP 패밀리 홈페이지 24",P,P+38);
+    x.fillStyle="#444";x.font="400 18px "+F;x.fillText("globalinvestpartner.com · 국회일보사",P,P+70);
+    S.forEach(function(s,i){
+      var c=i%C,r=Math.floor(i/C),bx=P+c*(CW+G),by=P+HD+r*(CH+G);
+      x.strokeStyle="#d1d5db";x.lineWidth=1.5;rr(x,0,bx,by,CW,CH,14);x.stroke();
+      if(imgs[i])x.drawImage(imgs[i],bx+22,by+(CH-100)/2,100,100);
+      var tx=bx+144,mw=CW-144-20;x.textBaseline="alphabetic";
+      x.fillStyle="#C8102E";x.font="900 26px "+F;x.fillText(fitText(x,s[1],mw),tx,by+50);
+      x.fillStyle="#1F3A93";x.font="800 21px "+F;x.fillText(fitText(x,s[2],mw),tx,by+86);
+      x.fillStyle="#111";x.font="500 18px "+F;x.fillText(fitText(x,s[3],mw),tx,by+118);
+    });
+    cv.toBlob(function(blob){
+      var name="GIP_패밀리_홈페이지_배너_24.png";
+      function done(t){msg.textContent=t;btn.disabled=false}
+      if(window.showSaveFilePicker){
+        window.showSaveFilePicker({suggestedName:name,types:[{description:"PNG 이미지",accept:{"image/png":[".png"]}}]})
+        .then(function(h){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})})})
+        .then(function(){done("저장했습니다 ("+cv.width+"×"+cv.height+" 픽셀).")})
+        .catch(function(e){done(e&&e.name==="AbortError"?"저장을 취소했습니다.":"저장하지 못했습니다. 다시 눌러 주세요.")});
+      }else{
+        var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+        done("내려받기를 시작했습니다 ("+cv.width+"×"+cv.height+" 픽셀). 저장 위치를 묻게 하려면 브라우저 설정에서 '다운로드 전 저장 위치 확인'을 켜세요.");
+      }
+    },"image/png");
+  }).catch(function(){msg.textContent="이미지를 만들지 못했습니다.";btn.disabled=false});
+});
+})();
+</script>
+<!--/gip-fambanner-->
 <footer class="gip-footer"><div class="u-wrap"><div class="u-cols">
  <div><div class="foot-logo"><img src="" data-fg alt="" width="44" height="40"><b class="fg-word"><span class="f">FIN</span><span class="g">GAME</span></b></div><strong>FINGAME 핀게임</strong><br>게임으로 배우는 무료 경제 교육 · GIP</div>
  <div><strong>운영</strong><br>국회일보사(Assembly Daily News) · GIP<br>서울특별시 강남구 강남대로92길 31, 6층 107호(역삼동)<br>대표전화 02-783-3114</div>
