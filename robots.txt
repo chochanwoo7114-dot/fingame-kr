@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.fingame.kr/sitemap.xml
+
+#DaumWebMasterTool:f9816a1d390bf6abd4581d956fe29b08b1e8b7ff90285aa9303e27d11816bfb1:uEwY9d4V/BGPkzpGIDivrQ==
