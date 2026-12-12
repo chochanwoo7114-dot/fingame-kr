@@ -84,3 +84,21 @@
   });
   document.getElementById('gip-lead-copy').addEventListener('click', copy);
 })();
+
+/* 대표 무료 도구 한 줄 (홈 맨 위) — window.GIP_HERO={label:'…',promise:'…',href:'#…'} */
+(function () {
+  var H = window.GIP_HERO;
+  if (!H || document.getElementById('gip-hero')) return;
+  var host = document.querySelector('main') || document.body;
+  var a = document.createElement('a');
+  a.id = 'gip-hero';
+  a.href = H.href;
+  a.setAttribute('aria-label', H.label + ' — ' + H.promise);
+  a.innerHTML = '<b></b><span></span><i>→</i>';
+  a.querySelector('b').textContent = '무료 · ' + H.label;
+  a.querySelector('span').textContent = H.promise;
+  var st = document.createElement('style');
+  st.textContent = '#gip-hero{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:960px;margin:10px auto;padding:10px 14px;border-radius:12px;background:#1E3F2C;color:#fff;text-decoration:none;font:inherit;line-height:1.45}#gip-hero b{color:#DFA43A;font-size:14px}#gip-hero span{flex:1 1 220px;font-size:14px}#gip-hero i{font-style:normal;font-weight:700;color:#DFA43A}@media(max-width:520px){#gip-hero{margin:8px 12px}}';
+  document.head.appendChild(st);
+  host.insertBefore(a, host.firstChild);
+})();
