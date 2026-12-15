@@ -3,3 +3,50 @@ Allow: /
 Sitemap: https://www.fingame.kr/sitemap.xml
 
 #DaumWebMasterTool:f9816a1d390bf6abd4581d956fe29b08b1e8b7ff90285aa9303e27d11816bfb1:uEwY9d4V/BGPkzpGIDivrQ==
+
+# AI 비서·검색 AI 환영 (2026-12-15) — 안내: /llms.txt
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
