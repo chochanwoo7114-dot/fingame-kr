@@ -1,4 +1,4 @@
-/* GIP 미끼 상품 리드 블록 — 결과 공유 · 다음 단계 · 새 소식 받기
+/* GIP 무료 상품 리드 블록 — 결과 공유 · 다음 단계 · 새 소식 받기
    쓰는 법: <script>window.GIP_LEAD={after:'#diag',site:'bojo24',title:'…',share:'…',next:{label:'…',href:'#…'},more:{label:'…',href:'…'}}</script>
             <script src="/gip-lead.js" defer></script>
    개인정보를 받지 않고(입력칸 없음), 결과 내용도 공유 문구에 넣지 않습니다. */
