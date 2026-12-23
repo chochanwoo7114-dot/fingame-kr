@@ -1,0 +1,35 @@
+name: 자동 복구 — 고장 난 화면을 마지막 정상본으로
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '12 0,12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: gip-heal
+  cancel-in-progress: false
+jobs:
+  heal:
+    if: github.actor != 'github-actions[bot]' || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: site, fetch-depth: 1}
+      - name: 도구 받기
+        run: |
+          mkdir -p base; for r in matgimai-com baroapp-kr; do git clone -q --depth 1 https://github.com/${{ github.repository_owner }}/$r base/$r; done
+          git -C site fetch -q --depth 1 origin tag gip-good || true
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+      - name: 살피고 되돌리기
+        working-directory: site
+        env: {PYTHONPATH: ../base/matgimai-com/ops/guard2, BASE: ../base}
+        run: python3 ../base/matgimai-com/ops/guard2/heal.py ${{ github.event_name == 'push' && 'push' || 'check' }}
+      - name: 화면 다시 올리기
+        if: github.event_name != 'push'
+        env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          curl -fsS https://raw.githubusercontent.com/chochanwoo7114-dot/matgimai-com/health/rebuild.txt 2>/dev/null | grep -qx "${{ github.event.repository.name }}" && gh api -X POST repos/${{ github.repository }}/pages/builds || true
