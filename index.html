@@ -1380,7 +1380,7 @@ window.__arena={market,botRun,clock,join,act,A,TICKS};
 /* ───────── 2. 길드 ───────── */
 const uid=S.get('uid',null)||(()=>{const u=Math.random().toString(36).slice(2,10);S.set('uid',u);return u})();
 const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const gcode=s=>{let h=h32(s),o='';for(let i=0;i<6;i++){o+=B32[h%32];h=Math.floor(h/32)^h32(o+s)}return o};
+const gcode=s=>{let h=h32(s),o='';for(let i=0;i<6;i++){o+=B32[h%32];h=(Math.floor(h/32)^h32(o+s))>>>0}return o};
 const enc=o=>{const j=JSON.stringify(o),b=btoa(unescape(encodeURIComponent(j)));return'FG1.'+b+'.'+(h32('fg'+b)%46656).toString(36)};
 const dec=s=>{const m=String(s).trim().match(/^FG1\.([A-Za-z0-9+/=]+)\.([0-9a-z]+)$/);if(!m||(h32('fg'+m[1])%46656).toString(36)!==m[2])return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}};
 const myRec=()=>{const st=stat(),g=S.get('guild',null);return{i:uid,n:S.get('nick','')||'나',g:g&&g.code,p:st.p,w:st.w,b:st.b,k:st.k,q:st.k===weekKey()?st.q:0}};
